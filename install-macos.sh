@@ -8,7 +8,7 @@ PREFIX="/usr/local/bin"
 TOOLS_CSV="all"
 YES=0
 
-AVAILABLE_TOOLS=(imgconvert imgcrop pypaste raw_http workpay)
+AVAILABLE_TOOLS=(imgconvert imgcrop pypaste raw_http salarytable workpay)
 
 print_help() {
   cat <<'USAGE'
@@ -138,7 +138,7 @@ NEEDS_RUST=0
 NEEDS_CC=0
 for tool in "${SELECTED_TOOLS[@]}"; do
   case "$tool" in
-    imgconvert|imgcrop|pypaste)
+    imgconvert|imgcrop|pypaste|salarytable)
       NEEDS_RUST=1
       ;;
     raw_http|workpay)

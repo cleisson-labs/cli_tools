@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [imgconvert, imgcrop, pypaste]
+        project: [imgconvert, imgcrop, pypaste, salarytable]
     uses: cleisson-labs/.github/.github/workflows/rust-audit.yml@60b15e5b04ddffadb717dc4903287ac55637d5cc # v1.0.1
     with:
       working-directory: ${{ matrix.project }}

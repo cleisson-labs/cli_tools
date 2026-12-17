@@ -36,6 +36,7 @@ jobs:
             imgconvert
             imgcrop
             pypaste
+            salarytable
           save-if: ${{ github.event_name == 'push' }}
           cache-bin: false
       - name: Install build and shell lint dependencies
