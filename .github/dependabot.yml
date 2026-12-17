@@ -10,7 +10,7 @@ updates:
       actions:
         patterns: ['*']
   - package-ecosystem: cargo
-    directories: [/imgconvert, /imgcrop, /pypaste]
+    directories: [/imgconvert, /imgcrop, /pypaste, /salarytable]
     schedule:
       interval: weekly
     cooldown:
