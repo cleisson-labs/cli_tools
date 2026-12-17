@@ -75,12 +75,12 @@ parse_tools_csv() {
     contains_tool "$item" || fail "unknown tool '$item'. valid values: ${AVAILABLE_TOOLS[*]}"
 
     case ",${seen}," in
-      *",${item},"*)
-        ;;
-      *)
-        seen+="${seen:+,}${item}"
-        printf '%s\n' "$item"
-        ;;
+    *",${item},"*)
+      ;;
+    *)
+      seen+="${seen:+,}${item}"
+      printf '%s\n' "$item"
+      ;;
     esac
   done
 
@@ -89,37 +89,37 @@ parse_tools_csv() {
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --repo)
-      [[ $# -ge 2 ]] || fail "missing value for --repo"
-      REPO="$2"
-      shift 2
-      ;;
-    --ref)
-      [[ $# -ge 2 ]] || fail "missing value for --ref"
-      REF="$2"
-      shift 2
-      ;;
-    --tools)
-      [[ $# -ge 2 ]] || fail "missing value for --tools"
-      TOOLS_CSV="$2"
-      shift 2
-      ;;
-    --prefix)
-      [[ $# -ge 2 ]] || fail "missing value for --prefix"
-      PREFIX="$2"
-      shift 2
-      ;;
-    -y|--yes)
-      YES=1
-      shift
-      ;;
-    -h|--help)
-      print_help
-      exit 0
-      ;;
-    *)
-      fail "unknown option '$1'"
-      ;;
+  --repo)
+    [[ $# -ge 2 ]] || fail "missing value for --repo"
+    REPO="$2"
+    shift 2
+    ;;
+  --ref)
+    [[ $# -ge 2 ]] || fail "missing value for --ref"
+    REF="$2"
+    shift 2
+    ;;
+  --tools)
+    [[ $# -ge 2 ]] || fail "missing value for --tools"
+    TOOLS_CSV="$2"
+    shift 2
+    ;;
+  --prefix)
+    [[ $# -ge 2 ]] || fail "missing value for --prefix"
+    PREFIX="$2"
+    shift 2
+    ;;
+  -y | --yes)
+    YES=1
+    shift
+    ;;
+  -h | --help)
+    print_help
+    exit 0
+    ;;
+  *)
+    fail "unknown option '$1'"
+    ;;
   esac
 done
 
@@ -138,12 +138,12 @@ NEEDS_RUST=0
 NEEDS_CC=0
 for tool in "${SELECTED_TOOLS[@]}"; do
   case "$tool" in
-    imgconvert|imgcrop|pypaste|salarytable)
-      NEEDS_RUST=1
-      ;;
-    raw_http|workpay)
-      NEEDS_CC=1
-      ;;
+  imgconvert | imgcrop | pypaste | salarytable)
+    NEEDS_RUST=1
+    ;;
+  raw_http | workpay)
+    NEEDS_CC=1
+    ;;
   esac
 done
 
