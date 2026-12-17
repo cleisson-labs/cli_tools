@@ -15,6 +15,7 @@ A multi-language set of focused command-line tools for everyday workflows.
 | `imgcrop` | Rust | Crops images to exact dimensions with optional proportion/framing controls. | `cd imgcrop && make build` | `cd imgcrop && make test` |
 | `pypaste` | Rust | Compacts Python scripts for terminal pasting and copies output to clipboard. | `cd pypaste && make build` | `cd pypaste && make test` |
 | `raw_http` | C (libcurl) | Sends raw HTTP requests from `.txt` files and prints/saves full responses. | `cd raw_http && make build` | `cd raw_http && make test` |
+| `salarytable` | Rust | Builds a USD to BRL gross salary table from an hourly range via AwesomeAPI. | `cd salarytable && make build` | `cd salarytable && make test` |
 | `workpay` | C (libcurl) | Calculates earnings from worked time and converts currencies via AwesomeAPI. | `cd workpay && make build` | `cd workpay && make test` |
 
 Detailed per-tool docs:
@@ -22,6 +23,7 @@ Detailed per-tool docs:
 - [imgcrop/README.md](imgcrop/README.md)
 - [pypaste/README.md](pypaste/README.md)
 - [raw_http/README.md](raw_http/README.md)
+- [salarytable/README.md](salarytable/README.md)
 - [workpay/README.md](workpay/README.md)
 
 ## Prerequisites
@@ -29,7 +31,7 @@ Detailed per-tool docs:
 ### macOS
 - Xcode Command Line Tools (`clang`, `make`, `install`)
 - `curl`, `tar`
-- Rust toolchain (`cargo`, `rustc`) for Rust tools (`imgconvert`, `imgcrop`, `pypaste`)
+- Rust toolchain (`cargo`, `rustc`) for Rust tools (`imgconvert`, `imgcrop`, `pypaste`, `salarytable`)
 
 Quick setup with Homebrew:
 
@@ -117,6 +119,12 @@ pypaste --stdout ./script.py
 raw_http raw_http/example.txt
 ```
 
+`salarytable`:
+
+```bash
+salarytable 35..45
+```
+
 `workpay`:
 
 ```bash
@@ -132,6 +140,7 @@ workpay --from USD --to BRL 25 08:30:45
 ├── imgcrop/       # Rust image cropper with framing controls
 ├── pypaste/       # Rust python compactor + clipboard integration
 ├── raw_http/      # C raw HTTP request sender using libcurl
+├── salarytable/   # Rust USD to BRL salary table generator
 └── workpay/       # C earnings + currency conversion CLI
 ```
 
